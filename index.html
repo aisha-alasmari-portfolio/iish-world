@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iish">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>iish. | عائشة الطموحة</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -245,7 +249,7 @@ function render(){
 
   const A=[],soon=E.filter(e=>new Date(e.d)-now<864e5&&new Date(e.d)>=now);
   soon.forEach(e=>A.push('موعد قريب خلال 24 ساعة: '+e.t));
-  const open=T.filter(t=>!t.done).length;if(open)A.push('لديك '+plT(open)+' اليوم');if(!lsOK&&!idbOK)A.push('تنبيه: متصفحك لا يسمح بالحفظ الدائم هنا، حمّلي نسخة احتياطية قبل الإغلاق');if(!meta.lb)A.push('لم تُنشئي نسخة احتياطية بعد، حمّلي واحدة لحفظ بياناتك');else if(Date.now()-meta.lb>=7*864e5)A.push('مرّ أسبوع أو أكثر على آخر نسخة احتياطية');
+  const open=T.filter(t=>!t.done).length;if(open)A.push('لديك '+plT(open)+' اليوم');if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)A.push('على iPhone قد يحذف Safari بيانات الموقع بعد أسبوع من عدم فتحه. أضيفي الموقع إلى الشاشة الرئيسية وحمّلي نسخة احتياطية.');if(!lsOK&&!idbOK)A.push('تنبيه: متصفحك لا يسمح بالحفظ الدائم هنا، حمّلي نسخة احتياطية قبل الإغلاق');if(!meta.lb)A.push('لم تُنشئي نسخة احتياطية بعد، حمّلي واحدة لحفظ بياناتك');else if(Date.now()-meta.lb>=7*864e5)A.push('مرّ أسبوع أو أكثر على آخر نسخة احتياطية');
   $('alerts').innerHTML=A.length?A.map(a=>`<div class="alert">${esc(a)}</div>`).join(''):'<div class="empty">لا تنبيهات الآن، كل شيء هادئ 🌿</div>';
   lastA=A;renderTiles();
 }
